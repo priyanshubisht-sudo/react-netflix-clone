@@ -53,3 +53,24 @@
     cursor: pointer;
 }
 
+.navbar .dropdown{
+    position: absolute;
+    top: 100%;
+    right: 6%;
+    width: max-content;
+    background: #191919;
+    padding: 18px 22px;
+    border-radius: 4px;
+    text-decoration: underline;
+    z-index: 1;
+    display: none;
+}
+
+.navbar .dropdown p{
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.navbar-profile:hover .dropdown{
+    display: block;
+}
