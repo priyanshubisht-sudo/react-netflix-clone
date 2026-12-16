@@ -24,7 +24,7 @@ const cards_data = [
     },
     {
         image:card_img3,
-        name:"Squid Challange"
+        name:"Squid Game: The Challenge"
     },
     {
         image:card_img4,
@@ -40,7 +40,7 @@ const cards_data = [
     },
     {
         image:card_img7,
-        name:"The Railway MEN"
+        name:"The Railway Men"
     },
     {
         image:card_img8,
@@ -60,7 +60,7 @@ const cards_data = [
     },
     {
         image:card_img12,
-        name:"Mission Ganj"
+        name:"Mission Raniganj"
     },
     {
         image:card_img13,

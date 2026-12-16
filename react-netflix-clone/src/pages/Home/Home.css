@@ -6,12 +6,12 @@
     width: 100%;
     display: block;
     -webkit-mask-image:
-        linear-gradient(to right, transparent, black 40%),
-        linear-gradient(to top, transparent, black 45%);
+        linear-gradient(to right, transparent, black 70%),
+        linear-gradient(to top, transparent, black 60%);
     -webkit-mask-composite: source-in;
     mask-image:
-        linear-gradient(to right, transparent, black 40%),
-        linear-gradient(to top, transparent, black 45%);
+        linear-gradient(to right, transparent, black 70%),
+        linear-gradient(to top, transparent, black 60%);
     mask-composite: intersect;
 }
 
@@ -37,7 +37,7 @@
 .hero-btns{
     display: flex;
     gap: 10px;
-    margin-bottom: 120px;
+    margin-bottom: 50px;
 }
 
 
@@ -71,4 +71,8 @@ background: #6d6d6eb3;
 
 .hero-btns .btn.dark-btn:hover{
     background: #6d6d6e66;
+}
+
+.more-cards{
+    padding-left: 6%;
 }
