@@ -1,0 +1,182 @@
+.player {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 32px;
+  box-sizing: border-box;
+  color: #fff;
+  background:
+    radial-gradient(1100px 500px at 50% -10%, rgba(229, 9, 20, 0.14), transparent 65%),
+    #0a0a0a;
+  overflow: hidden;
+  animation: player-fade 0.6s ease both;
+}
+
+/* ---------- Top bar ---------- */
+.player-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 32px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.player-topbar img {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  box-sizing: border-box;
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.player-topbar img:hover {
+  transform: scale(1.1);
+  background: #e50914;
+  border-color: transparent;
+}
+
+.player-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Stage (sized by height AND width) ---------- */
+.player-stage {
+  position: relative;
+  width: min(92vw, 1500px, calc((100vh - 120px) * 16 / 9));
+}
+
+.player-glow {
+  position: absolute;
+  inset: -4% -3%;
+  background: radial-gradient(closest-side, rgba(229, 9, 20, 0.5), transparent 75%);
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.player-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.player-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ---------- Overlay info ---------- */
+.player-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 90px 36px 30px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 10%, transparent);
+  pointer-events: none; /* clicks pass through to YouTube controls */
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Hide overlay while interacting with the video */
+.player-stage:hover .player-info {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.player-name {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+.player-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.player-type {
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #e50914;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.player-date {
+  color: #46d369;
+  font-weight: 600;
+}
+
+.player-hd {
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Animation ---------- */
+@keyframes player-fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Touch devices: no hover, so info goes below the video ---------- */
+@media (hover: none) {
+  .player { height: auto; min-height: 100vh; justify-content: flex-start; }
+  .player-stage { width: 92vw; }
+  .player-info {
+    position: static;
+    padding: 16px 4px 0;
+    background: none;
+    pointer-events: auto;
+  }
+  .player-stage:hover .player-info { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .player { padding: 76px 12px 24px; }
+  .player-topbar { padding: 14px 16px; }
+  .player-frame { border-radius: 8px; }
+}
