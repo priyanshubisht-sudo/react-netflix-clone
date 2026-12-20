@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import './Player.css'
 import back_arrow_icon from '../../assets/back_arrow_icon.png'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 
 export const Player = () => {
 
   const {id} = useParams();
+  const navigate = useNavigate();
 
   const [apiData, setApiData] = useState({
     name: " ",
@@ -18,7 +19,7 @@ const options = {
   method: 'GET',
   headers: {
     accept: 'application/json',
-    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwZDFkYThiZTI4MGI3MjEyZTljNzhjZWVmZjkyZmRhOSIsIm5iZiI6MTc5NzYwMTI5MS41LCJzdWIiOiI2YjI1MzgwYjk5YzY5YzA0ZTUzMDlhYmMiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Tgw-fVdIkbV1uFZD2skryhMjlWA-rdIigzdl4HCCUT0'
+    Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
   }
 };
 
@@ -37,10 +38,15 @@ const formattedDate = apiData.published_at
       })
     : ''
 
+  const goBack = () => {
+    if (location.key !== 'default') navigate(-1);
+    else navigate('/');
+  }
+
   return (
     <div className='player'>
       <div className="player-topbar">
-        <img src={back_arrow_icon} alt="Back" />
+        <img src={back_arrow_icon} alt="Back" onClick={goBack}/>
         <span className="player-label">Now Playing</span>
       </div>
 
